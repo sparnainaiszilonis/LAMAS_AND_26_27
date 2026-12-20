@@ -2,6 +2,8 @@ import secrets
 from functools import reduce
 from operator import xor
 
+#THE BASIC DC PROTOCOL FOR N AGENTS
+
 #For now, these are hardcoded will have to change these later
 nr_of_agents = 10
 messages = {
