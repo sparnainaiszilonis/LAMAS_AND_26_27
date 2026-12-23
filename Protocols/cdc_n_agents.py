@@ -9,7 +9,9 @@ def initialize_cdc_memory(n, msg, slots):
             "message": msg[i],
             "desired_slot": slots[i],
             "reserved_slots": {},
-            "results": {}
+            "results": {},
+            "rcvd0": False,
+            "rcvd1": False
         }
     return cdc_memory
 
@@ -46,11 +48,28 @@ def msg_transmission(n, cdc_memory):
         for y in range(n):
             cdc_memory[y]["results"][i] = dc_memory[y]["result"]
 
+def weak_reception(n, cdc_memory):
+    for i in range(n):
+        rcvd1_final = False
+        rcvd0_final = False
+        if cdc_memory[i]["desired_slot"] != 0 and cdc_memory[i]["message"] == 1:
+            rcvd1_final = True
+        if cdc_memory[i]["desired_slot"] != 0 and cdc_memory[i]["message"] == 0:
+            rcvd0_final = True
+        for y in range(1, n + 1):
+            if cdc_memory[i]["reserved_slots"][y] == 1 and cdc_memory[i]["results"][y] == 1:
+                rcvd1_final = True
+            if cdc_memory[i]["reserved_slots"][y] == 1 and  cdc_memory[i]["results"][y] == 0:
+                rcvd0_final = True
+        cdc_memory[i]["rcvd1"] = rcvd1_final
+        cdc_memory[i]["rcvd0"] = rcvd0_final
+
 
 def cdc_protocol(n, msg, slots):
     cdc_memory = initialize_cdc_memory(n, msg, slots)
     slot_reservation(n, slots, cdc_memory)
     msg_transmission(n, cdc_memory)
+    weak_reception(n, cdc_memory)
     return cdc_memory
 
 def main():
