@@ -1,0 +1,90 @@
+from dc_n_agents import dc_protocol
+
+#THE round-based CDC PROTOCOL FOR N AGENTS
+
+def initialize_cdc_memory(n, msg, slots):
+    cdc_memory = {}
+    for i in range(n):
+        cdc_memory[i] = {
+            "message": msg[i],
+            "desired_slot": slots[i],
+            "reserved_slots": {},
+            "results": {}
+        }
+    return cdc_memory
+
+def slot_to_message(n, slots, round_nr):
+    msg = {}
+    for i in range(n):
+        if slots[i] == round_nr:
+            msg[i] = 1
+        else:
+            msg[i] = 0
+    return msg
+
+def message_to_message_per_slot(n, round_nr, cdc_memory):
+    msg = {}
+    for i in range(n):
+        if cdc_memory[i]["desired_slot"] == round_nr and cdc_memory[i]["reserved_slots"][round_nr] == 1:
+            msg[i] = cdc_memory[i]["message"]
+        else:
+            msg[i] = 0
+    return msg
+
+#Phase 1 of the CDC protocol
+def slot_reservation(n, slots, cdc_memory):
+    for i in range(1, n + 1):
+        msg = slot_to_message(n, slots, i)
+        dc_memory = dc_protocol(n, msg)
+        for y in range(n):
+            cdc_memory[y]["reserved_slots"][i] = dc_memory[y]["result"]
+
+#Phase 2 of the CDC protocol
+def msg_transmission(n, cdc_memory):
+    for i in range(1, n + 1):
+        dc_memory = dc_protocol(n, message_to_message_per_slot(n, i, cdc_memory))
+        for y in range(n):
+            cdc_memory[y]["results"][i] = dc_memory[y]["result"]
+
+
+def cdc_protocol(n, msg, slots):
+    cdc_memory = initialize_cdc_memory(n, msg, slots)
+    slot_reservation(n, slots, cdc_memory)
+    msg_transmission(n, cdc_memory)
+    return cdc_memory
+
+def main():
+    # For now, these are hardcoded will have to change these later
+    nr_of_agents = 10
+    messages = {
+        0: 0,
+        1: 0,
+        2: 0,
+        3: 0,
+        4: 0,
+        5: 0,
+        6: 0,
+        7: 0,
+        8: 0,
+        9: 0
+    }
+
+    # Agent i wants slot j in i:j
+    desired_slots = {
+        0: 10,
+        1: 1,
+        2: 3,
+        3: 2,
+        4: 9,
+        5: 8,
+        6: 4,
+        7: 7,
+        8: 5,
+        9: 6
+    }
+
+    cdc_memory = cdc_protocol(nr_of_agents, messages, desired_slots)
+
+
+if __name__ == "__main__":
+    main()

@@ -69,22 +69,22 @@ def dc_protocol(n, messages):
     xor_announcements(n, memory)
     return memory
 
-def main():
-    # For now, these are hardcoded will have to change these later
-    nr_of_agents = 10
-    messages = {
-        0: 0,
-        1: 0,
-        2: 0,
-        3: 1,
-        4: 0,
-        5: 0,
-        6: 0,
-        7: 0,
-        8: 0,
-        9: 0
-    }
-    memory = dc_protocol(nr_of_agents, messages)
+#def main():
+#    # For now, these are hardcoded will have to change these later
+#    nr_of_agents = 10
+#    messages = {
+#        0: 0,
+#        1: 0,
+#        2: 0,
+#        3: 1,
+#        4: 0,
+#        5: 0,
+#        6: 0,
+#        7: 0,
+#        8: 0,
+#        9: 0
+#    }
+#    memory = dc_protocol(nr_of_agents, messages)
 
-if __name__ == "__main__":
-    main()
+#if __name__ == "__main__":
+#    main()
