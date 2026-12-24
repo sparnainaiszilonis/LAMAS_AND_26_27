@@ -124,38 +124,38 @@ def cdc_protocol(n, msg, slots):
     strong_delivery(n, cdc_memory)
     return cdc_memory
 
-def main():
-    # For now, these are hardcoded will have to change these later
-    nr_of_agents = 10
-    messages = {
-        0: 0,
-        1: 0,
-        2: 0,
-        3: 0,
-        4: 0,
-        5: 0,
-        6: 0,
-        7: 0,
-        8: 0,
-        9: 0
-    }
+#def main():
+#    # For now, these are hardcoded will have to change these later
+#    nr_of_agents = 10
+#    messages = {
+#        0: 0,
+#        1: 0,
+#        2: 0,
+#        3: 0,
+#        4: 0,
+#        5: 0,
+#        6: 0,
+#        7: 0,
+#        8: 0,
+#        9: 0
+#    }
+#
+#    # Agent i wants slot j in i:j
+#    desired_slots = {
+#        0: 10,
+#        1: 1,
+#        2: 3,
+#        3: 2,
+#        4: 9,
+#        5: 8,
+#        6: 4,
+#        7: 7,
+#        8: 5,
+#        9: 6
+#    }
+#
+#    cdc_memory = cdc_protocol(nr_of_agents, messages, desired_slots)
 
-    # Agent i wants slot j in i:j
-    desired_slots = {
-        0: 10,
-        1: 1,
-        2: 3,
-        3: 2,
-        4: 9,
-        5: 8,
-        6: 4,
-        7: 7,
-        8: 5,
-        9: 6
-    }
 
-    cdc_memory = cdc_protocol(nr_of_agents, messages, desired_slots)
-
-
-if __name__ == "__main__":
-    main()
+#if __name__ == "__main__":
+#    main()
