@@ -14,7 +14,8 @@ def initialize_cdc_memory(n, msg, slots):
             "rcvd1": False,
             "dlvrd": False,
             "rcvd0_strong": False,
-            "rcvd1_strong": False
+            "rcvd1_strong": False,
+            "dlvrd_strong": False,
         }
     return cdc_memory
 
@@ -93,6 +94,25 @@ def strong_reception(n, cdc_memory):
         cdc_memory[i]["rcvd1_strong"] = rcvd1_strong_final
         cdc_memory[i]["rcvd0_strong"] = rcvd0_strong_final
 
+def strong_delivery(n, cdc_memory):
+    for i in range(n):
+        zero_slots = 0
+        dlvrd_strong_final = 0
+        if cdc_memory[i]["desired_slot"] != 0:
+            for y in range(1, n + 1):
+                if cdc_memory[i]["reserved_slots"][y] == 0:
+                    zero_slots = zero_slots + 1
+                if cdc_memory[i]["reserved_slots"][y] == 1:
+                    if cdc_memory[i]["message"] == cdc_memory[i]["results"][y]:
+                        dlvrd_strong_final = dlvrd_strong_final + 1
+        if cdc_memory[i]["desired_slot"] != 0 and zero_slots <= 1:
+            cdc_memory[i]["dlvrd_strong"] = True
+        elif dlvrd_strong_final >= 2:
+            cdc_memory[i]["dlvrd_strong"] = True
+        else:
+            cdc_memory[i]["dlvrd_strong"] = False
+
+
 
 def cdc_protocol(n, msg, slots):
     cdc_memory = initialize_cdc_memory(n, msg, slots)
@@ -101,6 +121,7 @@ def cdc_protocol(n, msg, slots):
     weak_reception(n, cdc_memory)
     weak_delivery(n, cdc_memory)
     strong_reception(n, cdc_memory)
+    strong_delivery(n, cdc_memory)
     return cdc_memory
 
 def main():
